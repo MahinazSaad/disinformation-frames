@@ -11,6 +11,7 @@ output:
     toc_depth: 2
 knit: (function(inputFile, encoding) { rmarkdown::render(inputFile, encoding = encoding, output_file = "index.html") })
 ---
+
 ```{css, echo=FALSE}
 .main-container { max-width: 1050px; }
 body { font-size: 17px; line-height: 1.6; }
@@ -19,6 +20,37 @@ h3 { margin-top: 32px; color: #2F4B7C; }
 .caption { font-size: 14px; color: #555; font-style: italic; }
 .callout { background: #EEF2F8; border-left: 5px solid #2F4B7C; padding: 14px 18px; margin: 20px 0; }
 .code-note { display: none; }
+
+
+.main-container table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.5em 0 2em;
+  font-size: 0.92em;
+}
+.main-container table th {
+  background: #2F4B7C !important;
+  color: white !important;
+  padding: 10px 12px !important;
+  text-align: left;
+  border: none !important;
+}
+.main-container table td {
+  padding: 10px 12px !important;
+  border-top: none !important;
+  border-bottom: 1px solid #e3e6ec;
+  vertical-align: top;
+}
+.main-container table tr:nth-child(even) td {
+  background: #f6f8fb;
+}
+.main-container caption {
+  caption-side: top;
+  color: #2F4B7C;
+  font-weight: 600;
+  font-size: 1.05em;
+  padding-bottom: 8px;
+}
 table { font-size: 15px; }
 ```
 
@@ -36,16 +68,15 @@ Since 2016, research on disinformation has exploded. But academic fields do not 
 
 This project uses computational text analysis to compare how **public relations and five neighboring fields** (journalism, political communication, psychology, information and computer science, and media and platform studies) describe disinformation in their research. It also asks whether that language changed after **ChatGPT's public release on November 30, 2022**.
 
-<div class="callout">
+::: callout
 **Why it matters:** How a field defines a problem shapes what it measures, what it recommends and who it holds responsible. Organizations can be *targets* of disinformation (a fake video of a CEO) and, at times, its *agents* (astroturfing, undisclosed sponsored content). Borrowed definitions miss that double role.
-</div>
-
+:::
 
 ## Research questions
 
-* **RQ1:** What frames do public relations and five adjacent fields use when describing disinformation, and how often does each appear in each field?
-* **RQ2:** How did the use of these frames change after the public release of generative artificial intelligence (AI) in late 2022?
-* **RQ3:** In public relations articles, how often are organizations described as targets of disinformation, and how often as its agents?
+- **RQ1:** What frames do public relations and five adjacent fields use when describing disinformation, and how often does each appear in each field?
+- **RQ2:** How did the use of these frames change after the public release of generative artificial intelligence (AI) in late 2022?
+- **RQ3:** In public relations articles, how often are organizations described as targets of disinformation, and how often as its agents?
 
 ## Data
 
@@ -55,19 +86,19 @@ This project uses computational text analysis to compare how **public relations 
 
 The documents are full-text, peer-reviewed research articles drawn from two academic databases:
 
-* **ProQuest:** English-language journal articles from 2016 to 2026 that use the terms *disinformation*, *misinformation*, *fake news* or *information disorder* in their title, abstract or keywords.
-* **Communication & Mass Media Complete:** the same search in four leading PR journals (*Public Relations Review*, *Journal of Public Relations Research*, *Journal of Communication Management* and *International Journal of Strategic Communication*), because ProQuest covers PR journals poorly.
+- **ProQuest:** English-language journal articles from 2016 to 2026 that use the terms *disinformation*, *misinformation*, *fake news* or *information disorder* in their title, abstract or keywords.
+- **Communication & Mass Media Complete:** the same search in four leading PR journals (*Public Relations Review*, *Journal of Public Relations Research*, *Journal of Communication Management* and *International Journal of Strategic Communication*), because ProQuest covers PR journals poorly.
 
 Each article was assigned to a field based on the journal it was published in.
 
 ### How the corpus was built
 
-1. 2,092 records were screened (2,055 from ProQuest and 37 from Communication & Mass Media Complete).
-2. 47 duplicates, 80 non-English articles and 2 editorials were removed.
-3. 1,119 articles from journals outside the six fields (mostly health and multidisciplinary journals) were removed.
-4. Articles without full text were removed. For about a third of the ProQuest records, ProQuest had no full text, so 149 of those articles were downloaded as PDFs and converted to text.
-5. Reference lists, captions and boilerplate (licenses, funding statements) were stripped from every article, so only the authors' own writing is analyzed.
-6. The text was compiled into a data frame with one row per paragraph.
+1.  2,092 records were screened (2,055 from ProQuest and 37 from Communication & Mass Media Complete).
+2.  47 duplicates, 80 non-English articles and 2 editorials were removed.
+3.  1,119 articles from journals outside the six fields (mostly health and multidisciplinary journals) were removed.
+4.  Articles without full text were removed. For about a third of the ProQuest records, ProQuest had no full text, so 149 of those articles were downloaded as PDFs and converted to text.
+5.  Reference lists, captions and boilerplate (licenses, funding statements) were stripped from every article, so only the authors' own writing is analyzed.
+6.  The text was compiled into a data frame with one row per paragraph.
 
 ```{r libraries}
 library(tidyverse)  
@@ -77,7 +108,6 @@ library(scales)
 library(topicmodels)  
 library(udpipe)       
 ```
-
 
 ```{r}
 # Description: This chunk sets the order and colors of the six fields and two time periods so every chart looks the same.
@@ -113,6 +143,7 @@ disinfo_paragraphs <- paragraphs %>%
 ```
 
 ## Distribution over time
+
 ```{r fig-time}
 # This chunk counts how many articles each field published every year and draws them as a stacked bar chart.
 # The dashed line marks the release of ChatGPT (November 30, 2022), which splits the before and after periods. Disclosure: Claude was assisted in developing this code. 
@@ -147,15 +178,14 @@ articles %>%
 
 ### Content analysis plan
 
-1. **Sampling:** all full-text, peer-reviewed articles on disinformation in the six fields, 2016–2026, described above.
-2. **Unit of analysis:** each paragraph that mentions disinformation, misinformation, fake news or information disorder.
-3. **Exploration:** bigrams, adjectives, keyword in context and a topic model show the vocabulary each field uses. They are used to refine the codebook and find new frames.
-4. **Frame coding (RQ1, RQ2):** each paragraph is coded for the three frames below using the codebook's indicator words. An article is coded 1 for a frame if any of its disinformation paragraphs uses it. An article can use more than one frame.
-5. **Comparison:** the share of articles using each frame is compared across fields (RQ1) and before vs. after ChatGPT's release (RQ2), using Fisher's exact test.
-6. **Agents vs. targets (RQ3):** dependency parsing finds the grammatical role of organization words in PR articles.
-7. **Tone:** sentiment analysis measures the tone of disinformation paragraphs, by frame and over time.
-8. **Reliability (next step):** two coders will code a random sample of 150 paragraphs, and agreement will be measured with Krippendorff's alpha.
-
+1.  **Sampling:** all full-text, peer-reviewed articles on disinformation in the six fields, 2016–2026, described above.
+2.  **Unit of analysis:** each paragraph that mentions disinformation, misinformation, fake news or information disorder.
+3.  **Exploration:** bigrams, adjectives, keyword in context and a topic model show the vocabulary each field uses. They are used to refine the codebook and find new frames.
+4.  **Frame coding (RQ1, RQ2):** each paragraph is coded for the three frames below using the codebook's indicator words. An article is coded 1 for a frame if any of its disinformation paragraphs uses it. An article can use more than one frame.
+5.  **Comparison:** the share of articles using each frame is compared across fields (RQ1) and before vs. after ChatGPT's release (RQ2), using Fisher's exact test.
+6.  **Agents vs. targets (RQ3):** dependency parsing finds the grammatical role of organization words in PR articles.
+7.  **Tone:** sentiment analysis measures the tone of disinformation paragraphs, by frame and over time.
+8.  **Reliability (next step):** two coders will code a random sample of 150 paragraphs, and agreement will be measured with Krippendorff's alpha.
 
 ```{r codebook}
 ### Draft codebook
@@ -190,7 +220,6 @@ tibble(
 ) %>% kable(caption = "Draft codebook")
 ```
 
-
 **Coding rule:** a paragraph is coded 1 for a frame if it contains any of that frame's indicator words, otherwise 0. **Candidate frames to test next**, suggested by the bigrams below: a *relational* frame (trust, stakeholders, publics), a *technology-as-solution* frame (detection, machine learning) and an *individual cognition* frame (belief, correction).
 
 ```{r code-frames}
@@ -214,6 +243,7 @@ field_labels <- setNames(paste0(n_field$field, " (n = ", n_field$n, ")"), n_fiel
 ```
 
 ## Findings
+
 ### The vocabulary of disinformation: top 20 bigrams
 
 ```{r bigrams-top20, fig.height=6.5}
@@ -284,7 +314,6 @@ ggplot(distinctive, aes(tf_idf, reorder_within(bigram, tf_idf, field), fill = fi
 
 Each field describes disinformation through its own lens. **Public relations** is the only field whose distinctive vocabulary centers on organizations: *organizational reputation*, *organizational crisis* and *communication efforts*. **Journalism** focuses on professional practice and legacy media, **political communication** on geopolitics and security (*cold war*, *critical infrastructure*, *cyber security*), **psychology** on experiments (*participants read*, *memory test*), **information and computer science** on detection models (*neural networks*, *natural language processing*, *transformer based*) and **media and platform studies** on news, public service and digital literacy. This supports RQ1: the same phenomenon is framed through each field's own unit of analysis.
 
-
 ### How disinformation is described: adjectives
 
 ```{r adjectives, fig.height=6}
@@ -315,8 +344,8 @@ ggplot(adjectives, aes(n_articles, reorder_within(adjective, n_articles, period)
        x = "Articles", y = NULL) +
   theme_page()
 ```
-In both periods, **spread** is the word most often placed before disinformation. (It is mostly a verb here, as in "spread misinformation", which shows how much the literature focuses on *how* disinformation moves.) After ChatGPT, **counter** jumps to second place (about 14 → 57 articles), and new words appear: **effective**, **ai-generated** and **accurate**. Earlier words such as *correct* and *original* drop out. The vocabulary moves from describing disinformation toward *countering* it, and AI-generated disinformation becomes a named category.
 
+In both periods, **spread** is the word most often placed before disinformation. (It is mostly a verb here, as in "spread misinformation", which shows how much the literature focuses on *how* disinformation moves.) After ChatGPT, **counter** jumps to second place (about 14 → 57 articles), and new words appear: **effective**, **ai-generated** and **accurate**. Earlier words such as *correct* and *original* drop out. The vocabulary moves from describing disinformation toward *countering* it, and AI-generated disinformation becomes a named category.
 
 ### RQ1: Which frames does each field use?
 
@@ -357,7 +386,8 @@ pct_of <- function(f, fr) round(rq1$pct[rq1$field == f & rq1$frame == fr])
 # A p-value below 0.05 means the fields differ; Cramer's V shows how big the difference is.
 kable(rq1_tests, caption = "Do the fields differ? (Fisher's exact test; Cramér's V: 0.1 small, 0.3 medium, 0.5 large)")
 ```
-The six fields frame disinformation differently. **Public relations is the most crisis-focused field**: `r pct_of("Public relations", "Crisis")`% of PR articles frame disinformation as a crisis, which reflects the field's roots in crisis communication. **Information and computer science treats disinformation as a technology problem**: `r pct_of("Information and computer science", "Technology")`% of its articles use the technology frame. **Political communication** uses the influence-operations frame more than any other field (`r pct_of("Political communication", "Influence operations")`%), focusing on the campaigns and actors behind disinformation. **Psychology** has the lowest share on all three frames. It studies disinformation through individual belief and correction, a lens the current codebook does not yet capture. The fields differ significantly on all three frames (p < .001), with medium effect sizes.
+
+The six fields frame disinformation differently. **Public relations is the most crisis-focused field**: `r pct_of("Public relations", "Crisis")`% of PR articles frame disinformation as a crisis, which reflects the field's roots in crisis communication. **Information and computer science treats disinformation as a technology problem**: `r pct_of("Information and computer science", "Technology")`% of its articles use the technology frame. **Political communication** uses the influence-operations frame more than any other field (`r pct_of("Political communication", "Influence operations")`%), focusing on the campaigns and actors behind disinformation. **Psychology** has the lowest share on all three frames. It studies disinformation through individual belief and correction, a lens the current codebook does not yet capture. The fields differ significantly on all three frames (p \< .001), with medium effect sizes.
 
 ### RQ2: What changed after generative AI?
 
@@ -386,6 +416,7 @@ ggplot() +
        x = "Share of articles", y = NULL, color = NULL) +
   theme_page()
 ```
+
 ```{r rq2-trend, fig.height=5}
 # RQ2: This chunk shows each frame's share of articles year by year (2016-2026) as a line chart.
 # The dashed line marks ChatGPT's release, so the change after 2022 is easy to see.
@@ -431,7 +462,7 @@ pr_tech <- rq2_wide %>% filter(field == "Public relations", frame == "Technology
 j_tech  <- rq2_wide %>% filter(field == "Journalism", frame == "Technology")
 ```
 
-Generative AI changed how disinformation is framed, but not evenly. Across all fields, the share of articles using the **technology frame rose from `r round(tech_overall$before)`% to `r round(tech_overall$after)`%** (p < .001). The biggest jumps came in fields that had paid less attention to technology before. In **public relations** the technology frame more than doubled, from `r round(pr_tech$before)`% to `r round(pr_tech$after)`%, and in journalism it rose from `r round(j_tech$before)`% to `r round(j_tech$after)`%.
+Generative AI changed how disinformation is framed, but not evenly. Across all fields, the share of articles using the **technology frame rose from `r round(tech_overall$before)`% to `r round(tech_overall$after)`%** (p \< .001). The biggest jumps came in fields that had paid less attention to technology before. In **public relations** the technology frame more than doubled, from `r round(pr_tech$before)`% to `r round(pr_tech$after)`%, and in journalism it rose from `r round(j_tech$before)`% to `r round(j_tech$after)`%.
 
 At the same time, the **influence-operations frame**, the one most concerned with the human actors behind deception, **fell from `r round(infl_overall$before)`% to `r round(infl_overall$after)`%** (p = .011) and declined in `r infl_fields_down` of the 6 fields. The **crisis frame did not change** (35% vs. 34%, p = .80).
 
@@ -461,6 +492,7 @@ ggplot(crisis_words, aes(n, reorder(word_before, n))) +
        subtitle = "Word before \"crisis\" / \"crises\"", x = "Times used", y = NULL) +
   theme_page()
 ```
+
 ```{r kwic-table}
 # Keyword in context: this chunk shows three real sentences with "crisis" and the words around it.
 # It shows how the word is actually used in different fields.
@@ -474,6 +506,7 @@ kwic_examples <- map_dfr(c("health cris[ie]s", "organi[sz]ational cris[ie]s", "p
 })
 kable(kwic_examples, align = c("l", "r", "c", "l"), caption = "Keyword in context: three uses of \"crisis\"")
 ```
+
 ### Sentiment of the bigrams
 
 ```{r sentiment-bigrams, fig.height=6}
@@ -510,7 +543,9 @@ ggplot(top_sentiment_bigrams, aes(n_articles, reorder_within(bigram, n_articles,
 
 share_negative <- round(100 * mean(bigram_sentiment$sentiment == "negative"))
 ```
+
 Of the word pairs that carry sentiment, `r share_negative`% are negative, even after the topic words themselves (fake, false, misleading) are removed. The clearest negative pairs describe the problem (*conspiracy theories*, *inaccurate information*, *hate speech*), and the clearest positive pairs describe the remedy (*accurate information*, *public trust*). The chart also shows a limit of dictionary-based sentiment: the Bing lexicon misreads technical terms, scoring *logistic regression* and *naive Bayes* as negative and *support vector*, *fine-tuning* and *artificial intelligence* as positive.
+
 ### Sentiment over time
 
 ```{r sentiment-time, fig.height=5}
@@ -578,6 +613,7 @@ ggplot(sentiment_frames, aes(frame, mean_net, fill = period)) +
 
 most_negative <- sentiment_frames %>% group_by(frame) %>% summarise(m = mean(mean_net)) %>% slice_min(m, n = 1)
 ```
+
 The tone of disinformation research became more positive after ChatGPT's release: the average article scored `r sprintf("%.2f", sent_period$m[1])` before and `r sprintf("%.2f", sent_period$m[2])` after (Wilcoxon test, p `r ifelse(sent_test$p.value < .001, "< .001", paste("=", round(sent_test$p.value, 3)))`). By frame, **influence operations** is the most negative in both periods, fitting a frame about deliberate deception, while **technology** is the most positive. Because the dictionary scores technical vocabulary as positive, part of this rise likely reflects the growth of the technology frame rather than a more hopeful outlook. A domain-specific sentiment dictionary is a next step. (The 2016 value is based on a single article.)
 
 ### Topic model: six narratives
@@ -657,8 +693,8 @@ topic_change <- doc_topics %>%
   mutate(change = .[[3]] - .[[2]]) %>%
   arrange(desc(change))
 ```
-The topic model groups the corpus into six narratives without using the codebook, so it works as an independent check on the frames. I named each topic from its ten strongest words. The results confirm that each field tells its own story about disinformation. **Information and computer science** concentrates on the two detection narratives (multimodal detection and machine-learning classification). **Psychology** focuses on exposure effects and correction. **Journalism** and **political communication** emphasize media literacy and platform governance. **Public relations** falls mostly in the political and health crises narrative and almost never in the detection narratives. Notably, none of the six narratives centers on organizations, which shows how small PR's perspective is within the wider literature. The narrative that grew most after ChatGPT's release is **`r topic_change$name[1]`**, and the one that shrank most is **`r topic_change$name[nrow(topic_change)]`**.
 
+The topic model groups the corpus into six narratives without using the codebook, so it works as an independent check on the frames. I named each topic from its ten strongest words. The results confirm that each field tells its own story about disinformation. **Information and computer science** concentrates on the two detection narratives (multimodal detection and machine-learning classification). **Psychology** focuses on exposure effects and correction. **Journalism** and **political communication** emphasize media literacy and platform governance. **Public relations** falls mostly in the political and health crises narrative and almost never in the detection narratives. Notably, none of the six narratives centers on organizations, which shows how small PR's perspective is within the wider literature. The narrative that grew most after ChatGPT's release is **`r topic_change$name[1]`**, and the one that shrank most is **`r topic_change$name[nrow(topic_change)]`**.
 
 ### RQ3: Are organizations targets or agents of disinformation?
 
@@ -683,7 +719,7 @@ parsed <- udpipe(pr_paragraphs %>% transmute(doc_id = uid, text), object = ud_mo
 
 ```{r rq3, fig.height=4.5}
 # RQ3: this chunk finds organization words (organization, company, brand...) and classifies each one as an agent (spreads disinformation), a target (is attacked) or a responder (responds).
-# The role depends on the word's grammatical position and its verb; the chart shows the counts. Disclosure: Claude was assited in developing this code. 
+# The role depends on the word's grammatical position and its verb; the chart shows the counts. Disclosure: Claude was assisted in developing this code. 
 org_words      <- c("organization", "organisation", "company", "corporation", "brand", "firm",
                     "business", "agency", "institution", "practitioner", "industry")
 agent_verbs    <- c("spread", "disseminate", "fabricate", "circulate", "sponsor", "fund",
@@ -732,11 +768,12 @@ org_roles %>%
   group_by(role) %>%
   slice_head(n = 1) %>%
   ungroup() %>%
-  transmute(Role = role, `Organization word` = token, Verb = head_lemma,
+  transmute(Role = role, `Word` = token, Verb = head_lemma,
             Sentence = str_trunc(sentence, 230)) %>%
   kable(caption = "Example sentences for each role")
 ```
-Dependency parsing finds the grammatical role of each word in a sentence. Organization words appear `r sum(role_counts$n)` times in PR sentences about disinformation. Where their role could be classified, organizations were described as **targets** `r get_n("Target")` times (disinformation *damages* or *threatens* them, or they *face* it), as **responders** `r get_n("Responder")` times (they *counter*, *manage* or *respond to* it) and as **agents** only `r get_n("Agent")` times (they *spread* or *fabricate* it). A hand check of the examples shows that even the agent example is a parsing error: the sentence says the *misinformation* will spread, not that companies spread it. The automated counts are therefore preliminary and will be verified manually, but they suggest organizations are almost never framed as agents.
+
+Dependency parsing finds the grammatical role of each word in a sentence. Organization words appear `r sum(role_counts$n)` times in PR sentences about disinformation. Most of these mentions use verbs that do not signal a role (for example, organizations *use*, *study* or *communicate*). Where the role could be classified, organizations were described as **targets** `r get_n("Target")` times (disinformation *damages* or *threatens* them, or they *face* it), as **responders** `r get_n("Responder")` times (they *counter*, *manage* or *respond to* it) and as **agents** only `r get_n("Agent")` times (they *spread* or *fabricate* it). A hand check of the examples shows that even the agent example is a parsing error: the sentence says the *misinformation* will spread, not that companies spread it. The automated counts are therefore preliminary and will be verified manually, but they suggest organizations are almost never framed as agents.
 
 ## Discussion
 
@@ -752,19 +789,18 @@ Taken together, the findings support the case for a **relational, organization-c
 
 ## Limitations and next steps
 
-* **Small fields.** Journalism (`r sum(articles$field == "Journalism")` articles), political communication (`r sum(articles$field == "Political communication")`) and psychology (`r sum(articles$field == "Psychology")`) are small, because ProQuest's coverage of these journals is limited. I therefore plan to re-run the same search in **Communication & Mass Media Complete** for these fields, as was done for public relations, to increase the number of articles and ensure accuracy in numbers. 
-* **Refining the codebook.** Indicator words such as "crisis" capture background meanings. The codebook will be narrowed, and new frames will be tested: a relational frame, technology as a solution and individual cognition.
-* **Sentiment word list.** The sentiment analysis uses a general word list that mislabels some technical terms. For example, it counts *regression* (a statistics method) as negative and *fine-tuning* (an AI term) as positive. Some of the change in tone may therefore come from technical vocabulary rather than a real change in attitude. A word list designed for academic writing will be tested next.
-* **Reliability.** Two coders will code a random sample of 150 paragraphs, and agreement will be measured with Krippendorff's alpha. The RQ3 roles will be checked by hand.
-* **Field assignment by journal.** Articles in multidisciplinary journals could not be placed in a field and were excluded.
+- **Small fields.** Journalism (`r sum(articles$field == "Journalism")` articles), political communication (`r sum(articles$field == "Political communication")`) and psychology (`r sum(articles$field == "Psychology")`) are small, because ProQuest's coverage of these journals is limited. I therefore plan to re-run the same search in **Communication & Mass Media Complete** for these fields, as was done for public relations, to increase the number of articles and ensure accuracy in numbers.
+- **Refining the codebook.** Indicator words such as "crisis" capture background meanings. The codebook will be narrowed, and new frames will be tested: a relational frame, technology as a solution and individual cognition.
+- **Sentiment word list.** The sentiment analysis uses a general word list that mislabels some technical terms. For example, it counts *regression* (a statistics method) as negative and *fine-tuning* (an AI term) as positive. Some of the change in tone may therefore come from technical vocabulary rather than a real change in attitude. A word list designed for academic writing will be tested next.
+- **Reliability.** Two coders will code a random sample of 150 paragraphs, and agreement will be measured with Krippendorff's alpha. The RQ3 roles will be checked by hand.
+- **Field assignment by journal.** Articles in multidisciplinary journals could not be placed in a field and were excluded.
 
 ## AI disclosure
 
 I used **Claude (Anthropic, Claude Opus 5.5, via claude.ai)** to help me execute this project. Specifically:
 
-* It helped me convert the PR articles and the downloaded ProQuest PDFs from PDF and HTML to plain text
-* It helped me develop the code in this document for my specific corpus. 
-
+- It helped me convert the PR articles and the downloaded ProQuest PDFs from PDF and HTML to plain text.
+- It helped me develop the code in this document for my specific corpus.
 
 ## References
 
