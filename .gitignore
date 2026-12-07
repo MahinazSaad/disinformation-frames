@@ -1,0 +1,7 @@
+.Rproj.user
+.Rhistory
+.RData
+*_cache/
+models/
+index_files/
+data/final_corpus_paragraphs.csv
