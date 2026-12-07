@@ -49,6 +49,8 @@ This project uses computational text analysis to compare how **public relations 
 
 ## Data
 
+**Source data and code:** all data and code are available in the GitHub repository at [github.com/MahinazSaad/disinformation-frames](https://github.com/MahinazSaad/disinformation-frames). The paragraph-level data are in `data/final_corpus_paragraphs.csv.zip` and the article metadata in `data/final_corpus_metadata.csv`.
+
 ### Sources
 
 The documents are full-text, peer-reviewed research articles drawn from two academic databases:
@@ -576,7 +578,7 @@ ggplot(sentiment_frames, aes(frame, mean_net, fill = period)) +
 
 most_negative <- sentiment_frames %>% group_by(frame) %>% summarise(m = mean(mean_net)) %>% slice_min(m, n = 1)
 ```
-The tone of disinformation research became more positive after ChatGPT's release: the average article scored `r sprintf("%.2f", sent_period$m[1])` before and `r sprintf("%.2f", sent_period$m[2])` after (Wilcoxon test, p = `r signif(sent_test$p.value, 2)`). By frame, **influence operations** is the most negative in both periods, fitting a frame about deliberate deception, while **technology** is the most positive. Because the dictionary scores technical vocabulary as positive, part of this rise likely reflects the growth of the technology frame rather than a more hopeful outlook. A domain-specific sentiment dictionary is a next step. (The 2016 value is based on a single article.)
+The tone of disinformation research became more positive after ChatGPT's release: the average article scored `r sprintf("%.2f", sent_period$m[1])` before and `r sprintf("%.2f", sent_period$m[2])` after (Wilcoxon test, p `r ifelse(sent_test$p.value < .001, "< .001", paste("=", round(sent_test$p.value, 3)))`). By frame, **influence operations** is the most negative in both periods, fitting a frame about deliberate deception, while **technology** is the most positive. Because the dictionary scores technical vocabulary as positive, part of this rise likely reflects the growth of the technology frame rather than a more hopeful outlook. A domain-specific sentiment dictionary is a next step. (The 2016 value is based on a single article.)
 
 ### Topic model: six narratives
 
